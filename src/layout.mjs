@@ -1,3 +1,4 @@
+import { privacy } from './privacy.mjs';
 import { languages } from './locales.mjs';
 import { icon } from './icons.mjs';
 import { escape, fromRoot, journalPath, json, localPath } from './markup.mjs';
@@ -90,7 +91,7 @@ ${main}
         ${profiles.map(({ label, url, rel }) => `<a href="${url}"${rel ? ` rel="${rel}"` : ''}>${label}${icon('external')}</a>`).join('')}
       </nav>
     </div>
-    <details class="privacy"><summary>${t.privacy}</summary><p>${t.privacyText}</p></details>
+    <div class="privacy"><a href="${base}${localPath(lang, 'privacy/')}">${escape(privacy[lang].title)}</a></div>
   </div>
 </footer>
 </body>

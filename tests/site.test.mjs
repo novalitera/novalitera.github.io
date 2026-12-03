@@ -116,7 +116,7 @@ test('multilingual Journal publishes versioned feeds, related links and only rea
   await assert.rejects(readPage('cs/journal/private-draft/'), { code: 'ENOENT' });
 
   const sitemap = await read('sitemap.xml');
-  assert.equal((sitemap.match(/<loc>/g) || []).length, 167);
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 172);
   assert.ok(sitemap.includes(`<loc>${site}cs/journal/sample/</loc>`));
   assert.ok(!sitemap.includes('private-draft'));
   assert.ok((await read('robots.txt')).includes(`Sitemap: ${site}sitemap.xml`));
@@ -143,4 +143,17 @@ test('campaign exports have public fields and exclude drafts', async () => {
   const journal = JSON.parse(await read('journal.json'));
   assert.equal(journal.articles.length, 2);
   assert.ok(journal.articles.every(article => article.books.includes(original.id)));
+});
+
+test('privacy policies use the shared locale, footer and sitemap', async () => {
+  for (const lang of languages) {
+    const path = localPath(lang, 'privacy/');
+    const html = await readPage(path);
+    assert.ok(html.includes(`rel="canonical" href="${site}${path}"`));
+    assert.ok(html.includes('mailto:novalitera.books@gmail.com'));
+    assert.ok(html.includes('Pinterest'));
+    const footer = /<div class="privacy"><a href="([^"]+)">/.exec(await readPage(localPath(lang)));
+    assert.equal(new URL(footer[1], site + localPath(lang)).href, site + path);
+    assert.ok((await read('sitemap.xml')).includes(`<loc>${site}${path}</loc>`));
+  }
 });

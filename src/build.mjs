@@ -1,3 +1,4 @@
+import { privacy, privacyPage } from './privacy.mjs';
 import sharp from 'sharp';
 import { fileURLToPath } from 'node:url';
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
@@ -76,6 +77,13 @@ export async function build({ output = new URL('dist/', root), journalRoot = new
     const homeTitle = `NOVALITERA — ${t.hero1} ${t.hero2}`;
     await page(lang, t, homePath, alternatesFor(''), homeTitle, t.intro,
       home({ ...context, base: fromRoot(homePath) }), collection(homePath, homeTitle, t.intro, localBooks.slice(0, 6)));
+
+    const privacyPath = localPath(lang, 'privacy/');
+    const policy = privacy[lang];
+    await page(lang, t, privacyPath, alternatesFor('privacy/'), `${policy.title} — NOVALITERA`,
+      policy.sections[0][1], privacyPage(lang), {
+        '@type': 'WebPage', name: policy.title, url: absolute(privacyPath), inLanguage: lang,
+      });
 
     const catalogPath = localPath(lang, 'catalog/');
     const catalogTitle = `${t.catalog} — NOVALITERA`;
