@@ -60,9 +60,14 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/verify/parallel-pages'
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          persist-credentials: false
       - name: Check public Pages routes and metadata
         run: |
           python - <<'PY'
+          from pathlib import Path
           from urllib.request import urlopen
           from xml.etree import ElementTree as ET
           from concurrent.futures import ThreadPoolExecutor
@@ -96,5 +101,12 @@ jobs:
               assert ET.fromstring(body).tag == 'rss'
           payload, _ = fetch(base + 'robots.txt')
           assert (base + 'sitemap.xml').encode() in payload
+          for name in ['BingSiteAuth.xml', 'google0f1456affe502586.html']:
+              assert fetch(base + name)[0] == Path(name).read_bytes()
+          for prefix in ['', 'cs/', 'es/', 'fr/', 'ru/']:
+              html, _ = fetch(base + prefix)
+              assert b'href="https://www.facebook.com/1409334285605655"' in html
+              assert b'href="https://www.instagram.com/novalitera.books/"' in html
+          print('Verified both live ownership files byte-for-byte and social links in five languages.')
           print(f'Checked {len(urls)} live HTML pages, {len(images)} social images, five RSS feeds and robots.txt.')
           PY
