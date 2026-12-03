@@ -79,7 +79,7 @@ jobs:
                   return res.read(), res.headers.get_content_type()
           sitemap, _ = fetch(base + 'sitemap.xml')
           urls = [n.text for n in ET.fromstring(sitemap).findall('./{*}url/{*}loc')]
-          assert len(urls) == 170 and len(set(urls)) == 170
+          assert len(urls) == 175 and len(set(urls)) == 175
           def verify(url):
               assert url.startswith(base)
               payload, kind = fetch(url)
@@ -108,6 +108,8 @@ jobs:
               assert b'href="https://www.facebook.com/1409334285605655"' in html
               assert b'href="https://www.instagram.com/novalitera.books/"' in html
               assert b'href="https://cz.pinterest.com/novaliterabooks/"' in html
+              policy, kind = fetch(base + prefix + "privacy/")
+              assert kind == "text/html" and b"mailto:novalitera.books@gmail.com" in policy
           print('Verified both live ownership files byte-for-byte and social links in five languages.')
           print(f'Checked {len(urls)} live HTML pages, {len(images)} social images, five RSS feeds and robots.txt.')
           PY
