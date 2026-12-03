@@ -107,6 +107,7 @@ jobs:
               html, _ = fetch(base + prefix)
               assert b'href="https://www.facebook.com/1409334285605655"' in html
               assert b'href="https://www.instagram.com/novalitera.books/"' in html
+              assert b'href="https://cz.pinterest.com/novaliterabooks/"' in html
           print('Verified both live ownership files byte-for-byte and social links in five languages.')
           print(f'Checked {len(urls)} live HTML pages, {len(images)} social images, five RSS feeds and robots.txt.')
           PY
