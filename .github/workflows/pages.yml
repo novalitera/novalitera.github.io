@@ -77,7 +77,12 @@ jobs:
               with urlopen(path, timeout=20) as res:
                   assert res.status == 200
                   return res.read(), res.headers.get_content_type()
-          sitemap, _ = fetch(base + 'sitemap.xml')
+          with urlopen(base + 'sitemap.xml', timeout=20) as res:
+              assert res.status == 200 and res.geturl() == base + 'sitemap.xml'
+              assert res.headers.get_content_type() in ('application/xml', 'text/xml')
+              sitemap = res.read()
+              print(f'Sitemap HTTP {res.status}, {res.headers.get_content_type()}, {len(sitemap)} bytes; direct HTTPS URL.')
+          assert ET.fromstring(sitemap).tag == '{http://www.sitemaps.org/schemas/sitemap/0.9}urlset'
           urls = [n.text for n in ET.fromstring(sitemap).findall('./{*}url/{*}loc')]
           assert len(urls) == 175 and len(set(urls)) == 175
           def verify(url):
@@ -101,6 +106,7 @@ jobs:
               assert ET.fromstring(body).tag == 'rss'
           payload, _ = fetch(base + 'robots.txt')
           assert (base + 'sitemap.xml').encode() in payload
+          assert b'User-agent: *' in payload and b'Allow: /' in payload and b'Disallow:' not in payload
           for name in ['BingSiteAuth.xml', 'google0f1456affe502586.html']:
               assert fetch(base + name)[0] == Path(name).read_bytes()
           for prefix in ['', 'cs/', 'es/', 'fr/', 'ru/']:
