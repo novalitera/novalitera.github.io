@@ -6,6 +6,8 @@ const localeTags = { en: 'en_US', cs: 'cs_CZ', es: 'es_ES', fr: 'fr_FR', ru: 'ru
 const profiles = [
   { label: 'Bluesky', url: 'https://bsky.app/profile/novalitera.bsky.social' },
   { label: 'Mastodon', url: 'https://mastodon.social/@novalitera', rel: 'me' },
+  { label: 'Facebook', url: 'https://www.facebook.com/1409334285605655' },
+  { label: 'Instagram', url: 'https://www.instagram.com/novalitera.books/' },
 ];
 const profileLabels = { en: 'Social profiles', cs: 'Sociální sítě', es: 'Redes sociales',
   fr: 'Réseaux sociaux', ru: 'Социальные сети' };
