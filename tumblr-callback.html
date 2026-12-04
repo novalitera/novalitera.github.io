@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Připojení Tumblru — NOVALITERA</title>
+</head>
+<body>
+<main>
+<h1>Připojení Tumblru k NOVALITERA</h1>
+<p id="message">Tuto stránku otevře Tumblr při autorizaci z instalačního skriptu.</p>
+<label id="return" hidden>Návratová adresa pro instalátor<br>
+<input id="address" type="text" size="60" readonly autocomplete="off">
+</label>
+</main>
+<script>
+  const address = new URL(location.href);
+  history.replaceState(null, '', address.pathname);
+  if (address.searchParams.get('oauth_token') && address.searchParams.get('oauth_verifier')) {
+    document.getElementById('message').textContent =
+      'Zkopírujte adresu z pole níže do skryté výzvy v terminálu. Adresu nikde nesdílejte.';
+    document.getElementById('address').value = address.href;
+    document.getElementById('return').hidden = false;
+  }
+</script>
+</body>
+</html>
