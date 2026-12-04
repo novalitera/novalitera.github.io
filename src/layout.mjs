@@ -9,6 +9,7 @@ const profiles = [
   { label: 'Mastodon', url: 'https://mastodon.social/@novalitera', rel: 'me' },
   { label: 'Facebook', url: 'https://www.facebook.com/1409334285605655' },
   { label: 'Instagram', url: 'https://www.instagram.com/novalitera.books/' },
+  { label: 'Threads', url: 'https://www.threads.com/@novalitera.books' },
   { label: 'Pinterest', url: 'https://cz.pinterest.com/novaliterabooks/' },
 ];
 const profileLabels = { en: 'Social profiles', cs: 'Sociální sítě', es: 'Redes sociales',
