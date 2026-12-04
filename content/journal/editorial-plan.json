@@ -1,0 +1,671 @@
+{
+  "cadenceDays": 14,
+  "topics": [
+    {
+      "id": "millennial-1-1",
+      "workId": "millennial-1",
+      "status": "draft",
+      "afterApproval": 0,
+      "relatedTopicIds": [
+        "millennial-1-2",
+        "millennial-1-3"
+      ],
+      "locales": {
+        "cs": {
+          "title": "Kdy přestaly fungovat rady do života?",
+          "bookId": "q8olEgAAQBAJ",
+          "angle": "Život po aktualizaci"
+        },
+        "en": {
+          "title": "When did the standard life advice stop working?",
+          "bookId": "Vp8sEgAAQBAJ",
+          "angle": "Adulthood after the update"
+        },
+        "es": {
+          "title": "¿Cuándo dejaron de servir los consejos de siempre?",
+          "bookId": "Mu4tEgAAQBAJ",
+          "angle": "La vida adulta tras la actualización"
+        },
+        "fr": {
+          "title": "Quand les conseils de toujours ont-ils cessé d’aider ?",
+          "bookId": "eg8uEgAAQBAJ",
+          "angle": "Devenir adulte après la mise à jour"
+        },
+        "ru": {
+          "title": "Когда привычные советы о жизни перестали работать?",
+          "bookId": "6xUuEgAAQBAJ",
+          "angle": "Взрослая жизнь после обновления"
+        }
+      }
+    },
+    {
+      "id": "millennial-1-2",
+      "workId": "millennial-1",
+      "status": "draft",
+      "afterApproval": 14,
+      "relatedTopicIds": [
+        "millennial-1-1",
+        "millennial-1-3"
+      ],
+      "locales": {
+        "cs": {
+          "title": "Co znamená dospět bez jasného scénáře?",
+          "bookId": "q8olEgAAQBAJ",
+          "angle": "Život po aktualizaci"
+        },
+        "en": {
+          "title": "What does adulthood look like without a script?",
+          "bookId": "Vp8sEgAAQBAJ",
+          "angle": "Adulthood after the update"
+        },
+        "es": {
+          "title": "¿Cómo es hacerse adulto sin un guion?",
+          "bookId": "Mu4tEgAAQBAJ",
+          "angle": "La vida adulta tras la actualización"
+        },
+        "fr": {
+          "title": "Comment devient-on adulte sans mode d’emploi ?",
+          "bookId": "eg8uEgAAQBAJ",
+          "angle": "Devenir adulte après la mise à jour"
+        },
+        "ru": {
+          "title": "Как взрослеть, когда нет готового сценария?",
+          "bookId": "6xUuEgAAQBAJ",
+          "angle": "Взрослая жизнь после обновления"
+        }
+      }
+    },
+    {
+      "id": "millennial-1-3",
+      "workId": "millennial-1",
+      "status": "draft",
+      "afterApproval": 28,
+      "relatedTopicIds": [
+        "millennial-1-1",
+        "millennial-1-2"
+      ],
+      "locales": {
+        "cs": {
+          "title": "Jak satira zachází s představou úspěchu?",
+          "bookId": "q8olEgAAQBAJ",
+          "angle": "Život po aktualizaci"
+        },
+        "en": {
+          "title": "What can satire tell us about success?",
+          "bookId": "Vp8sEgAAQBAJ",
+          "angle": "Adulthood after the update"
+        },
+        "es": {
+          "title": "¿Qué nos dice la sátira sobre el éxito?",
+          "bookId": "Mu4tEgAAQBAJ",
+          "angle": "La vida adulta tras la actualización"
+        },
+        "fr": {
+          "title": "Que dit la satire de la réussite ?",
+          "bookId": "eg8uEgAAQBAJ",
+          "angle": "Devenir adulte après la mise à jour"
+        },
+        "ru": {
+          "title": "Что сатира говорит об успехе?",
+          "bookId": "6xUuEgAAQBAJ",
+          "angle": "Взрослая жизнь после обновления"
+        }
+      }
+    },
+    {
+      "id": "millennial-2-1",
+      "workId": "millennial-2",
+      "status": "draft",
+      "afterApproval": 42,
+      "relatedTopicIds": [
+        "millennial-2-2",
+        "millennial-2-3"
+      ],
+      "locales": {
+        "cs": {
+          "title": "Jak si porovnat dva zdánlivě stejně drahé nájmy?",
+          "bookId": "t9smEgAAQBAJ",
+          "angle": "Bydlení a generační past"
+        },
+        "en": {
+          "title": "How do you compare two rentals with the same asking price?",
+          "bookId": "3J8sEgAAQBAJ",
+          "angle": "Housing and the generation locked out"
+        },
+        "es": {
+          "title": "¿Cómo comparar dos alquileres con el mismo precio anunciado?",
+          "bookId": "BgkuEgAAQBAJ",
+          "angle": "Una generación sin acceso a la vivienda"
+        },
+        "fr": {
+          "title": "Comment comparer deux locations affichées au même prix ?",
+          "bookId": "rQ8uEgAAQBAJ",
+          "angle": "Une génération à la porte du logement"
+        },
+        "ru": {
+          "title": "Как сравнить две квартиры с одинаковой арендной платой?",
+          "bookId": "TTUwEgAAQBAJ",
+          "angle": "Жильё и поколение в ловушке"
+        }
+      }
+    },
+    {
+      "id": "millennial-2-2",
+      "workId": "millennial-2",
+      "status": "draft",
+      "afterApproval": 56,
+      "relatedTopicIds": [
+        "millennial-2-1",
+        "millennial-2-3"
+      ],
+      "locales": {
+        "cs": {
+          "title": "Co o bytové nouzi neřekne jeden inzerát?",
+          "bookId": "t9smEgAAQBAJ",
+          "angle": "Bydlení a generační past"
+        },
+        "en": {
+          "title": "What can’t a single listing tell us about the housing squeeze?",
+          "bookId": "3J8sEgAAQBAJ",
+          "angle": "Housing and the generation locked out"
+        },
+        "es": {
+          "title": "¿Qué no cuenta un anuncio sobre la escasez de vivienda?",
+          "bookId": "BgkuEgAAQBAJ",
+          "angle": "Una generación sin acceso a la vivienda"
+        },
+        "fr": {
+          "title": "Que ne dit pas une annonce sur la crise du logement ?",
+          "bookId": "rQ8uEgAAQBAJ",
+          "angle": "Une génération à la porte du logement"
+        },
+        "ru": {
+          "title": "О чём умалчивает объявление об аренде?",
+          "bookId": "TTUwEgAAQBAJ",
+          "angle": "Жильё и поколение в ловушке"
+        }
+      }
+    },
+    {
+      "id": "millennial-2-3",
+      "workId": "millennial-2",
+      "status": "draft",
+      "afterApproval": 70,
+      "relatedTopicIds": [
+        "millennial-2-1",
+        "millennial-2-2"
+      ],
+      "locales": {
+        "cs": {
+          "title": "Proč se mění představa o vlastním bydlení?",
+          "bookId": "t9smEgAAQBAJ",
+          "angle": "Bydlení a generační past"
+        },
+        "en": {
+          "title": "Why is the idea of owning a home changing?",
+          "bookId": "3J8sEgAAQBAJ",
+          "angle": "Housing and the generation locked out"
+        },
+        "es": {
+          "title": "¿Por qué cambia la idea de tener casa propia?",
+          "bookId": "BgkuEgAAQBAJ",
+          "angle": "Una generación sin acceso a la vivienda"
+        },
+        "fr": {
+          "title": "Pourquoi l’idée de devenir propriétaire change-t-elle ?",
+          "bookId": "rQ8uEgAAQBAJ",
+          "angle": "Une génération à la porte du logement"
+        },
+        "ru": {
+          "title": "Почему меняется представление о собственном жилье?",
+          "bookId": "TTUwEgAAQBAJ",
+          "angle": "Жильё и поколение в ловушке"
+        }
+      }
+    },
+    {
+      "id": "millennial-3-1",
+      "workId": "millennial-3",
+      "status": "draft",
+      "afterApproval": 84,
+      "relatedTopicIds": [
+        "millennial-3-2",
+        "millennial-3-3"
+      ],
+      "locales": {
+        "cs": {
+          "title": "Co se stane s časem, který ušetří pracovní nástroj?",
+          "bookId": "A-QmEgAAQBAJ",
+          "angle": "Práce, která nikdy nekončí"
+        },
+        "en": {
+          "title": "Where does the time saved by a work app go?",
+          "bookId": "I6EsEgAAQBAJ",
+          "angle": "Work without an off switch"
+        },
+        "es": {
+          "title": "¿Adónde va el tiempo que ahorra una aplicación de trabajo?",
+          "bookId": "8QkuEgAAQBAJ",
+          "angle": "Cuando el trabajo no termina"
+        },
+        "fr": {
+          "title": "Où passe le temps gagné grâce aux outils de travail ?",
+          "bookId": "_A8uEgAAQBAJ",
+          "angle": "Le travail sans bouton d’arrêt"
+        },
+        "ru": {
+          "title": "Куда уходит время, которое экономят рабочие приложения?",
+          "bookId": "SDcwEgAAQBAJ",
+          "angle": "Работа без выключателя"
+        }
+      }
+    },
+    {
+      "id": "millennial-3-2",
+      "workId": "millennial-3",
+      "status": "draft",
+      "afterApproval": 98,
+      "relatedTopicIds": [
+        "millennial-3-1",
+        "millennial-3-3"
+      ],
+      "locales": {
+        "cs": {
+          "title": "Jak si udělat týdenní inventuru přesčasů?",
+          "bookId": "A-QmEgAAQBAJ",
+          "angle": "Práce, která nikdy nekončí"
+        },
+        "en": {
+          "title": "How can you audit a week of overtime?",
+          "bookId": "I6EsEgAAQBAJ",
+          "angle": "Work without an off switch"
+        },
+        "es": {
+          "title": "¿Cómo hacer balance de una semana de horas extra?",
+          "bookId": "8QkuEgAAQBAJ",
+          "angle": "Cuando el trabajo no termina"
+        },
+        "fr": {
+          "title": "Comment faire le bilan d’une semaine d’heures supplémentaires ?",
+          "bookId": "_A8uEgAAQBAJ",
+          "angle": "Le travail sans bouton d’arrêt"
+        },
+        "ru": {
+          "title": "Как подсчитать переработки за неделю?",
+          "bookId": "SDcwEgAAQBAJ",
+          "angle": "Работа без выключателя"
+        }
+      }
+    },
+    {
+      "id": "millennial-3-3",
+      "workId": "millennial-3",
+      "status": "draft",
+      "afterApproval": 112,
+      "relatedTopicIds": [
+        "millennial-3-1",
+        "millennial-3-2"
+      ],
+      "locales": {
+        "cs": {
+          "title": "Kdy je schůzka jen náhradou za rozhodnutí?",
+          "bookId": "A-QmEgAAQBAJ",
+          "angle": "Práce, která nikdy nekončí"
+        },
+        "en": {
+          "title": "When is a meeting a substitute for making a decision?",
+          "bookId": "I6EsEgAAQBAJ",
+          "angle": "Work without an off switch"
+        },
+        "es": {
+          "title": "¿Cuándo sirve una reunión para aplazar una decisión?",
+          "bookId": "8QkuEgAAQBAJ",
+          "angle": "Cuando el trabajo no termina"
+        },
+        "fr": {
+          "title": "Quand une réunion tient-elle lieu de décision ?",
+          "bookId": "_A8uEgAAQBAJ",
+          "angle": "Le travail sans bouton d’arrêt"
+        },
+        "ru": {
+          "title": "Когда совещание подменяет решение?",
+          "bookId": "SDcwEgAAQBAJ",
+          "angle": "Работа без выключателя"
+        }
+      }
+    },
+    {
+      "id": "millennial-4-1",
+      "workId": "millennial-4",
+      "status": "draft",
+      "afterApproval": 126,
+      "relatedTopicIds": [
+        "millennial-4-2",
+        "millennial-4-3"
+      ],
+      "locales": {
+        "cs": {
+          "title": "Kdy má oprava větší smysl než nákup?",
+          "bookId": "mB4nEgAAQBAJ",
+          "angle": "Ekologie a spotřeba"
+        },
+        "en": {
+          "title": "When does repairing make more sense than replacing?",
+          "bookId": "06EsEgAAQBAJ",
+          "angle": "The contradictions of green consumption"
+        },
+        "es": {
+          "title": "¿Cuándo merece más la pena reparar que sustituir?",
+          "bookId": "TwouEgAAQBAJ",
+          "angle": "Las contradicciones del consumo verde"
+        },
+        "fr": {
+          "title": "Quand vaut-il mieux réparer que remplacer ?",
+          "bookId": "oxEuEgAAQBAJ",
+          "angle": "Les contradictions de la consommation verte"
+        },
+        "ru": {
+          "title": "Когда ремонт разумнее покупки?",
+          "bookId": "SDgwEgAAQBAJ",
+          "angle": "Противоречия зелёного потребления"
+        }
+      }
+    },
+    {
+      "id": "millennial-4-2",
+      "workId": "millennial-4",
+      "status": "draft",
+      "afterApproval": 140,
+      "relatedTopicIds": [
+        "millennial-4-1",
+        "millennial-4-3"
+      ],
+      "locales": {
+        "cs": {
+          "title": "Jak číst ekologické sliby na obalu?",
+          "bookId": "mB4nEgAAQBAJ",
+          "angle": "Ekologie a spotřeba"
+        },
+        "en": {
+          "title": "How do you read environmental claims on a label?",
+          "bookId": "06EsEgAAQBAJ",
+          "angle": "The contradictions of green consumption"
+        },
+        "es": {
+          "title": "¿Cómo leer las promesas ecológicas de una etiqueta?",
+          "bookId": "TwouEgAAQBAJ",
+          "angle": "Las contradicciones del consumo verde"
+        },
+        "fr": {
+          "title": "Comment lire les promesses écologiques sur un emballage ?",
+          "bookId": "oxEuEgAAQBAJ",
+          "angle": "Les contradictions de la consommation verte"
+        },
+        "ru": {
+          "title": "Как читать экологические обещания на упаковке?",
+          "bookId": "SDgwEgAAQBAJ",
+          "angle": "Противоречия зелёного потребления"
+        }
+      }
+    },
+    {
+      "id": "millennial-4-3",
+      "workId": "millennial-4",
+      "status": "draft",
+      "afterApproval": 154,
+      "relatedTopicIds": [
+        "millennial-4-1",
+        "millennial-4-2"
+      ],
+      "locales": {
+        "cs": {
+          "title": "Proč se o zelené spotřebě tak dobře píše satira?",
+          "bookId": "mB4nEgAAQBAJ",
+          "angle": "Ekologie a spotřeba"
+        },
+        "en": {
+          "title": "Why is green consumption such good material for satire?",
+          "bookId": "06EsEgAAQBAJ",
+          "angle": "The contradictions of green consumption"
+        },
+        "es": {
+          "title": "¿Por qué el consumo verde se presta tan bien a la sátira?",
+          "bookId": "TwouEgAAQBAJ",
+          "angle": "Las contradicciones del consumo verde"
+        },
+        "fr": {
+          "title": "Pourquoi la consommation verte se prête-t-elle à la satire ?",
+          "bookId": "oxEuEgAAQBAJ",
+          "angle": "Les contradictions de la consommation verte"
+        },
+        "ru": {
+          "title": "Почему зелёное потребление так удобно высмеивать?",
+          "bookId": "SDgwEgAAQBAJ",
+          "angle": "Противоречия зелёного потребления"
+        }
+      }
+    },
+    {
+      "id": "millennial-5-1",
+      "workId": "millennial-5",
+      "status": "draft",
+      "afterApproval": 168,
+      "relatedTopicIds": [
+        "millennial-5-2",
+        "millennial-5-3"
+      ],
+      "locales": {
+        "cs": {
+          "title": "Jak si vybrat knihu mimo doporučovací algoritmus?",
+          "bookId": "rZInEgAAQBAJ",
+          "angle": "Život řízený algoritmy"
+        },
+        "en": {
+          "title": "How do you find a book outside the recommendation feed?",
+          "bookId": "WKMsEgAAQBAJ",
+          "angle": "Life by recommendation"
+        },
+        "es": {
+          "title": "¿Cómo encontrar un libro fuera del carrusel de recomendaciones?",
+          "bookId": "FQsuEgAAQBAJ",
+          "angle": "La vida según el algoritmo"
+        },
+        "fr": {
+          "title": "Comment trouver un livre en dehors des recommandations ?",
+          "bookId": "SxIuEgAAQBAJ",
+          "angle": "La vie selon les algorithmes"
+        },
+        "ru": {
+          "title": "Как найти книгу без алгоритма рекомендаций?",
+          "bookId": "TTswEgAAQBAJ",
+          "angle": "Жизнь по рекомендации алгоритма"
+        }
+      }
+    },
+    {
+      "id": "millennial-5-2",
+      "workId": "millennial-5",
+      "status": "draft",
+      "afterApproval": 182,
+      "relatedTopicIds": [
+        "millennial-5-1",
+        "millennial-5-3"
+      ],
+      "locales": {
+        "cs": {
+          "title": "Co ztratíme, když zkušenost převedeme na skóre?",
+          "bookId": "rZInEgAAQBAJ",
+          "angle": "Život řízený algoritmy"
+        },
+        "en": {
+          "title": "What gets lost when we score an experience?",
+          "bookId": "WKMsEgAAQBAJ",
+          "angle": "Life by recommendation"
+        },
+        "es": {
+          "title": "¿Qué perdemos al puntuar una experiencia?",
+          "bookId": "FQsuEgAAQBAJ",
+          "angle": "La vida según el algoritmo"
+        },
+        "fr": {
+          "title": "Que perd-on en réduisant une expérience à une note ?",
+          "bookId": "SxIuEgAAQBAJ",
+          "angle": "La vie selon les algorithmes"
+        },
+        "ru": {
+          "title": "Что теряется, когда опыт превращают в оценку?",
+          "bookId": "TTswEgAAQBAJ",
+          "angle": "Жизнь по рекомендации алгоритма"
+        }
+      }
+    },
+    {
+      "id": "millennial-5-3",
+      "workId": "millennial-5",
+      "status": "draft",
+      "afterApproval": 196,
+      "relatedTopicIds": [
+        "millennial-5-1",
+        "millennial-5-2"
+      ],
+      "locales": {
+        "cs": {
+          "title": "Kdy si na mapě vybrat jinou trasu než tu doporučenou?",
+          "bookId": "rZInEgAAQBAJ",
+          "angle": "Život řízený algoritmy"
+        },
+        "en": {
+          "title": "When is it worth ignoring the route your map suggests?",
+          "bookId": "WKMsEgAAQBAJ",
+          "angle": "Life by recommendation"
+        },
+        "es": {
+          "title": "¿Cuándo conviene ignorar la ruta que propone el mapa?",
+          "bookId": "FQsuEgAAQBAJ",
+          "angle": "La vida según el algoritmo"
+        },
+        "fr": {
+          "title": "Quand vaut-il la peine d’ignorer l’itinéraire conseillé ?",
+          "bookId": "SxIuEgAAQBAJ",
+          "angle": "La vie selon les algorithmes"
+        },
+        "ru": {
+          "title": "Когда стоит свернуть с маршрута, предложенного навигатором?",
+          "bookId": "TTswEgAAQBAJ",
+          "angle": "Жизнь по рекомендации алгоритма"
+        }
+      }
+    },
+    {
+      "id": "millennial-6-1",
+      "workId": "millennial-6",
+      "status": "draft",
+      "afterApproval": 210,
+      "relatedTopicIds": [
+        "millennial-6-2",
+        "millennial-6-3"
+      ],
+      "locales": {
+        "cs": {
+          "title": "Co se mezi dvěma lidmi nevejde do profilu?",
+          "bookId": "GronEgAAQBAJ",
+          "angle": "Blízkost v době seznamovacích aplikací"
+        },
+        "en": {
+          "title": "What can’t a dating profile tell you about someone?",
+          "bookId": "waMsEgAAQBAJ",
+          "angle": "Intimacy in the age of dating apps"
+        },
+        "es": {
+          "title": "¿Qué no cabe en un perfil de citas?",
+          "bookId": "qg0uEgAAQBAJ",
+          "angle": "La intimidad en tiempos de aplicaciones"
+        },
+        "fr": {
+          "title": "Qu’est-ce qu’un profil de rencontre ne peut pas dire ?",
+          "bookId": "pxIuEgAAQBAJ",
+          "angle": "L’intimité à l’heure des applis de rencontre"
+        },
+        "ru": {
+          "title": "О чём не расскажет анкета в приложении знакомств?",
+          "bookId": "hTwwEgAAQBAJ",
+          "angle": "Близость в эпоху приложений для знакомств"
+        }
+      }
+    },
+    {
+      "id": "millennial-6-2",
+      "workId": "millennial-6",
+      "status": "draft",
+      "afterApproval": 224,
+      "relatedTopicIds": [
+        "millennial-6-1",
+        "millennial-6-3"
+      ],
+      "locales": {
+        "cs": {
+          "title": "Kdy pomáhá terapeutický jazyk a kdy zakrývá obyčejný rozhovor?",
+          "bookId": "GronEgAAQBAJ",
+          "angle": "Blízkost v době seznamovacích aplikací"
+        },
+        "en": {
+          "title": "When does therapy language help, and when does it get in the way?",
+          "bookId": "waMsEgAAQBAJ",
+          "angle": "Intimacy in the age of dating apps"
+        },
+        "es": {
+          "title": "¿Cuándo ayuda el lenguaje terapéutico y cuándo entorpece la conversación?",
+          "bookId": "qg0uEgAAQBAJ",
+          "angle": "La intimidad en tiempos de aplicaciones"
+        },
+        "fr": {
+          "title": "Quand le vocabulaire de la thérapie aide-t-il à se parler ?",
+          "bookId": "pxIuEgAAQBAJ",
+          "angle": "L’intimité à l’heure des applis de rencontre"
+        },
+        "ru": {
+          "title": "Когда язык терапии помогает, а когда мешает разговору?",
+          "bookId": "hTwwEgAAQBAJ",
+          "angle": "Близость в эпоху приложений для знакомств"
+        }
+      }
+    },
+    {
+      "id": "millennial-6-3",
+      "workId": "millennial-6",
+      "status": "draft",
+      "afterApproval": 238,
+      "relatedTopicIds": [
+        "millennial-6-1",
+        "millennial-6-2"
+      ],
+      "locales": {
+        "cs": {
+          "title": "Jak psát satiru o vztazích s empatií?",
+          "bookId": "GronEgAAQBAJ",
+          "angle": "Blízkost v době seznamovacích aplikací"
+        },
+        "en": {
+          "title": "How can relationship satire remain empathetic?",
+          "bookId": "waMsEgAAQBAJ",
+          "angle": "Intimacy in the age of dating apps"
+        },
+        "es": {
+          "title": "¿Cómo escribir sátira sobre las relaciones sin perder la empatía?",
+          "bookId": "qg0uEgAAQBAJ",
+          "angle": "La intimidad en tiempos de aplicaciones"
+        },
+        "fr": {
+          "title": "Comment écrire une satire des relations sans perdre en empathie ?",
+          "bookId": "pxIuEgAAQBAJ",
+          "angle": "L’intimité à l’heure des applis de rencontre"
+        },
+        "ru": {
+          "title": "Как писать сатиру об отношениях, сохраняя эмпатию?",
+          "bookId": "hTwwEgAAQBAJ",
+          "angle": "Близость в эпоху приложений для знакомств"
+        }
+      }
+    }
+  ]
+}

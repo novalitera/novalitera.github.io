@@ -5,14 +5,14 @@ import { escape, validDate } from './markup.mjs';
 export function parseArticle(text, { lang, slug, bookIds }) {
   const match = text.match(/^---\r?\n([\s\S]+?)\r?\n---\r?\n([\s\S]*)$/);
   if (!match) throw new Error(`Missing JSON front matter: ${lang}/${slug}`);
-  const { title, summary, publishedOn, status, books = [] } = JSON.parse(match[1]);
+  const { title, summary, publishedOn, updatedOn, cluster, status, books = [] } = JSON.parse(match[1]);
   const body = match[2].trim();
   if (![title, summary, body].every(value => typeof value === 'string' && value.trim()) ||
-      !validDate(publishedOn) || !['published', 'draft'].includes(status) ||
-      !Array.isArray(books) || !books.every(id => bookIds.has(id)) || new Set(books).size !== books.length) {
+      !validDate(publishedOn) || (updatedOn !== undefined && (!validDate(updatedOn) || updatedOn < publishedOn)) || !['published', 'draft'].includes(status) ||
+      (cluster !== undefined && (typeof cluster !== 'string' || !cluster.trim())) || !Array.isArray(books) || !books.every(id => bookIds.has(id)) || new Set(books).size !== books.length) {
     throw new Error(`Invalid article metadata: ${lang}/${slug}`);
   }
-  return { lang, slug, title, summary, publishedOn, status, books, body };
+  return { lang, slug, title, summary, publishedOn, updatedOn, cluster, status, books, body };
 }
 
 export async function readJournal(root, languages, bookIds) {

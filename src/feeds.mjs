@@ -24,8 +24,8 @@ export function sitemap(routes, absolute) {
   const localized = (code, href) => `<xhtml:link rel="alternate" hreflang="${code}" href="${xml(absolute(href))}"/>`;
   return `${header}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${[...routes].sort((a, b) => a.path.localeCompare(b.path)).map(({ path, alternates }) =>
-  `  <url><loc>${xml(absolute(path))}</loc>${Object.entries(alternates).map(([code, href]) => localized(code, href)).join('')}${alternates.en !== undefined ? localized('x-default', alternates.en) : ''}</url>`).join('\n')}
+${[...routes].sort((a, b) => a.path.localeCompare(b.path)).map(({ path, alternates, lastmod }) =>
+  `  <url><loc>${xml(absolute(path))}</loc>${lastmod ? `<lastmod>${xml(lastmod)}</lastmod>` : ''}${Object.entries(alternates).map(([code, href]) => localized(code, href)).join('')}${alternates.en !== undefined ? localized('x-default', alternates.en) : ''}</url>`).join('\n')}
 </urlset>
 `;
 }

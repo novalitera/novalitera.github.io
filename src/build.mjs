@@ -4,15 +4,23 @@ import { fileURLToPath } from 'node:url';
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { locales } from './locales.mjs';
 import { v2 } from './v2-locales.mjs';
-import { bookSchema, coverPath, readBooks } from './books.mjs';
+import { bookSchema, coverPath, primaryBookPath, readBooks } from './books.mjs';
 import { readJournal } from './journal.mjs';
 import { alternatesFor, layout } from './layout.mjs';
 import { bookPath, fromRoot, journalPath, localPath } from './markup.mjs';
 import { marketingFeed } from './marketing.mjs';
-import { bookPage, catalogPage, collectionSchema, home, journalArticle, journalHome, journalName } from './pages.mjs';
+import { bookPage, catalogPage, collectionPage, collectionSchema, home, journalArticle, journalHome, journalName } from './pages.mjs';
 import { instagramCoverPath } from './social-media.mjs';
 import { rss, sitemap } from './feeds.mjs';
 
+const seriesDescriptions = {
+  cs: 'Šest satirických knih Michala Tichého o bydlení, práci, ekologii, algoritmech a vztazích ve světě dnešních mileniálů.',
+  en: 'Six books of satire by Michal Tichý on housing, work, the climate, algorithms and relationships in millennial life.',
+  es: 'Seis libros satíricos de Michal Tichý sobre vivienda, trabajo, ecología, algoritmos y relaciones en la vida milenial.',
+  fr: 'Six livres satiriques de Michal Tichý sur le logement, le travail, l’écologie, les algorithmes et les relations chez les milléniaux.',
+  ru: 'Шесть сатирических книг Михала Тихого о жилье, работе, экологии, алгоритмах и отношениях в жизни миллениалов.',
+};
+const seriesPath = series => localPath(series.language, `series/${series.id}/`);
 const root = new URL('../', import.meta.url);
 
 export async function build({ output = new URL('dist/', root), journalRoot = new URL('content/journal/', root),
@@ -59,7 +67,7 @@ export async function build({ output = new URL('dist/', root), journalRoot = new
   }
 
   async function page(lang, t, path, alternates, title, description, main, schema, extras) {
-    routes.push({ path, alternates });
+    if (!extras?.canonicalPath || extras.canonicalPath === path) routes.push({ path, alternates, lastmod: extras?.lastmod });
     const dir = new URL(path, output);
     await mkdir(dir, { recursive: true });
     await writeFile(new URL('index.html', dir), layout({ site, lang, t, path, alternates, title, description, main, schema, ...extras }));
@@ -89,11 +97,37 @@ export async function build({ output = new URL('dist/', root), journalRoot = new
     const catalogTitle = `${t.catalog} — NOVALITERA`;
     const ordered = [...groups.values()].sort((a, b) => Number(b.series.language === lang) - Number(a.series.language === lang));
     await page(lang, t, catalogPath, alternatesFor('catalog/'), catalogTitle, t.catalogLead,
-      catalogPage({ ...context, base: fromRoot(catalogPath), groups: ordered }),
+      catalogPage({ ...context, base: fromRoot(catalogPath), groups: ordered, seriesPath }),
       collection(catalogPath, catalogTitle, t.catalogLead, ordered.flatMap(group => group.books)), { scripts: ['filters.mjs'] });
 
+    for (const group of ordered.filter(group => group.series.language === lang && group.books.length)) {
+      const { series, books: editions } = group;
+      const path = seriesPath(series);
+      const description = editions.every(book => book.seo?.workId.startsWith('millennial-')) && editions.length === 6
+        ? seriesDescriptions[lang] : editions.map(book => book.title).join(' · ');
+      const title = series.title ?? series.id;
+      const schema = collection(path, title, description, editions);
+      await page(lang, t, path, { [lang]: path }, title + ' — NOVALITERA', description,
+        collectionPage({ title, description, books: editions, lang, t, base: fromRoot(path) }),
+        { ...schema, about: { '@type': 'BookSeries', '@id': absolute(path) + '#series', name: title, sameAs: series.url } });
+    }
+    const editions = new Map();
+    for (const book of localBooks.filter(book => book.edition)) {
+      if (!editions.has(book.edition)) editions.set(book.edition, []);
+      editions.get(book.edition).push(book);
+    }
+    for (const [edition, items] of editions) {
+      const index = ['Society', 'Kids', 'Nature', 'Fiction', 'Knowledge'].indexOf(edition);
+      const title = 'NOVALITERA ' + edition;
+      const description = t.editionCards[index].description;
+      const path = localPath(lang, `editions/${edition.toLowerCase()}/`);
+      await page(lang, t, path, { [lang]: path }, title, description,
+        collectionPage({ title, description, books: items, lang, t, base: fromRoot(path) }),
+        collection(path, title, description, items));
+    }
+
     const journalIndex = journalPath(lang);
-    await page(lang, t, journalIndex, alternatesFor('journal/'), journalName, t.journalIntro,
+    await page(lang, t, journalIndex, alternatesFor('journal/'), `${journalName} — ${new Intl.DisplayNames([lang], { type: 'language' }).of(lang)}`, t.journalIntro,
       journalHome({ ...context, base: fromRoot(journalIndex) }), {
         '@type': 'Blog', name: journalName, url: absolute(journalIndex), description: t.journalIntro, inLanguage: lang,
         blogPost: localArticles.map(article => ({ '@type': 'BlogPosting', url: absolute(journalPath(lang, article.slug)) })),
@@ -107,8 +141,10 @@ export async function build({ output = new URL('dist/', root), journalRoot = new
           '@type': 'BlogPosting', headline: article.title, description: article.summary, url: absolute(path),
           inLanguage: lang, datePublished: article.publishedOn,
           publisher: { '@id': `${site.href}#publisher` }, isPartOf: { '@type': 'Blog', url: absolute(journalIndex) },
-          mentions: article.books.map(id => ({ '@type': 'Book', url: absolute(bookPath(lang, id)) })),
-        }, { type: 'article' });
+          '@id': absolute(path) + '#article', dateModified: article.updatedOn,
+          mentions: article.books.map(id => ({ '@type': 'Book', '@id': absolute(primaryBookPath(booksById.get(id), languages)) + '#book' })),
+          about: article.cluster && { '@type': 'Thing', name: article.cluster },
+        }, { type: 'article', lastmod: article.updatedOn ?? article.publishedOn });
     }
 
     // Write bounded batches so expanding the catalog does not exhaust file descriptors.
@@ -116,16 +152,31 @@ export async function build({ output = new URL('dist/', root), journalRoot = new
       await Promise.all(books.slice(offset, offset + 32).map(book => {
         const path = bookPath(lang, book.id);
         const series = seriesById.get(book.seriesId);
-        const description = book.language === lang && book.details
-          ? book.details.description.replace(/\s+/g, ' ').slice(0, 160)
-          : [book.title, book.authors?.join(', '), t.annotation].filter(Boolean).join(' — ');
-        return page(lang, t, path, alternatesFor(`books/${book.id}/`), `${book.title} — NOVALITERA`, description,
-          bookPage({ lang, t, base: fromRoot(path), book, series, articles: articlesByBook.get(`${lang}:${book.id}`) ?? [] }),
-          bookSchema(book, series, absolute(path), absolute), { type: 'book', image: coverPath(book) });
+        const canonicalPath = primaryBookPath(book, languages);
+        const editions = Object.entries(book.seo?.editions ?? {}).filter(([code]) => languages.includes(code));
+        const bookAlternates = Object.fromEntries(editions.map(([code, id]) => [code, bookPath(code, id)]));
+        const copy = book.seo?.copy[lang];
+        const description = copy?.seoDescription || (book.language === lang && book.details
+          ? book.details.description.replace(/\s+/g, ' ').slice(0, 160).replace(/\s+\S*$/, '') + '…'
+          : [book.title, book.authors?.join(', '), t.annotation].filter(Boolean).join(' — '));
+        const title = copy ? (book.language === lang ? `${book.title} — NOVALITERA` : `${copy.primaryTopic} · ${book.title} — NOVALITERA`) : `${book.title} — NOVALITERA`;
+        const seriesUrl = languages.includes(series.language) ? seriesPath(series) : undefined;
+        const sameSeries = groups.get(book.seriesId).books.filter(item => item.id !== book.id);
+        const translations = editions.filter(([, id]) => id !== book.id).map(([, id]) => booksById.get(id));
+        return page(lang, t, path, path === canonicalPath ? bookAlternates : {}, title, description,
+          bookPage({ lang, t, base: fromRoot(path), book, series, translations, sameSeries, seriesUrl,
+            articles: articlesByBook.get(`${lang}:${book.id}`) ?? [] }),
+          bookSchema(book, series, absolute(canonicalPath), absolute, seriesUrl), { canonicalPath, lastmod: book.seo?.updatedOn,
+            localeNavigation: alternatesFor(`books/${book.id}/`), type: 'book', image: coverPath(book) });
       }));
     }
   }
 
+  const key = process.env.INDEXNOW_KEY;
+  if (key) {
+    if (!/^[a-zA-Z0-9-]{8,128}$/.test(key)) throw new Error('Invalid IndexNow verification key.');
+    await writeFile(new URL(`${key}.txt`, output), key + '\n');
+  }
   const marketing = marketingFeed({ site: site.href, languages, series, books });
   await Promise.all([
     ...['BingSiteAuth.xml', 'google0f1456affe502586.html', 'tumblr-callback.html', 'tumblr-setup.html'].map(name =>

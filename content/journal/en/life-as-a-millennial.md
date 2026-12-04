@@ -1,5 +1,5 @@
 ---
-{"title":"Adulthood without a manual","summary":"Where to start with Life as a Millennial, Michal Tichý’s six-volume series of satirical essays on the adult lives of Generation Y.","publishedOn":"2026-12-02","status":"published","books":["Vp8sEgAAQBAJ"]}
+{"title":"Adulthood without a manual","summary":"Where to start with Life as a Millennial, Michal Tichý’s six-volume series of satirical essays on the adult lives of Generation Y.","publishedOn":"2026-12-02","status":"published","books":["Vp8sEgAAQBAJ"],"cluster":"Life as a Millennial"}
 ---
 
 Work hard, save for a home, and the rest will fall into place. What happens when expectations stay the same but the terms of adulthood change? That gap is where Michal Tichý finds the material for *Life as a Millennial*.

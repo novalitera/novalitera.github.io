@@ -69,7 +69,7 @@ export function home({ lang, t, base, books, articles }) {
   </section>`;
 }
 
-export function catalogPage({ lang, t, base, books, groups }) {
+export function catalogPage({ lang, t, base, books, groups, seriesPath }) {
   const languageNames = new Intl.DisplayNames([lang], { type: 'language' });
   const facetsOptions = {
     language: [...books.flatMap(book => book.language ?? []), lang],
@@ -92,7 +92,8 @@ export function catalogPage({ lang, t, base, books, groups }) {
       <section class="series-shelf" data-series${books.some(book => book.language === lang) ? '' : ' hidden'} aria-labelledby="series-${series.id}">
         <div class="section-top series-top">
           <div><p class="eyebrow">${t.series}${series.language ? ' · ' + escape(languageNames.of(series.language)) : ''}</p>
-          <h2 id="series-${series.id}" lang="${escape(series.language ?? lang)}">${escape(series.title ?? series.id)}</h2></div>
+          <h2 id="series-${series.id}" lang="${escape(series.language ?? lang)}">${series.language && seriesPath && ['cs','en','es','fr','ru'].includes(series.language)
+            ? `<a href="${base}${seriesPath(series)}">${escape(series.title ?? series.id)}</a>` : escape(series.title ?? series.id)}</h2></div>
           <a class="text-link" href="${escape(series.url)}">${t.seriesStore}${icon('external')}</a>
         </div>
         <div class="shop-grid">${books.map(book => card(book, lang, t, base, true)).join('')}</div>
@@ -101,7 +102,15 @@ export function catalogPage({ lang, t, base, books, groups }) {
   </div>`;
 }
 
-export function bookPage({ lang, t, base, book, series, articles }) {
+export function collectionPage({ title, description, books, lang, t, base }) {
+  return `<div class="container catalog-page">
+    <a class="back-link text-link" href="${base}${localPath(lang, 'catalog/')}">← ${t.catalogBack}</a>
+    <div class="page-heading"><h1>${escape(title)}</h1><p>${escape(description)}</p></div>
+    <div class="shop-grid">${books.map(book => card(book, lang, t, base)).join('')}</div>
+  </div>`;
+}
+
+export function bookPage({ lang, t, base, book, series, articles, seriesUrl, translations = [], sameSeries = [] }) {
   const language = book.language ?? lang;
   const display = new Intl.DisplayNames([lang], { type: 'language' });
   const date = book.details?.publishedOn;
@@ -111,12 +120,13 @@ export function bookPage({ lang, t, base, book, series, articles }) {
     <div class="detail-grid">
       <div class="detail-cover">${cover(book, base, true)}</div>
       <div class="detail-copy">
-        <p class="eyebrow" lang="${escape(series.language ?? language)}">${escape(series.title ?? series.id)}</p>
+        <p class="eyebrow" lang="${escape(series.language ?? language)}">${seriesUrl ? `<a href="${base}${seriesUrl}">${escape(series.title ?? series.id)}</a>` : escape(series.title ?? series.id)}</p>
         <h1 lang="${escape(language)}">${escape(book.title)}</h1>
         ${book.authors ? `<p class="detail-author">${escape(book.authors.join(', '))}</p>` : ''}
         <dl class="book-facts">
           ${book.language ? `<div><dt>${t.bookLanguage}</dt><dd>${escape(display.of(book.language))}</dd></div>` : ''}
           ${date ? `<div><dt>${t.releaseDate}</dt><dd><time datetime="${date}">${formatDate(date, lang)}</time></dd></div>` : ''}
+          ${book.edition && book.language === lang ? `<div><dt>NOVALITERA</dt><dd><a href="${base}${localPath(lang, `editions/${book.edition.toLowerCase()}/`)}">${escape(book.edition)}</a></dd></div>` : ''}
           ${book.genres ? `<div><dt>${t.genre}</dt><dd>${book.genres.map(genre => escape(genreLabel(lang, genre))).join(' · ')}</dd></div>` : ''}
         </dl>
         <div id="read">
@@ -125,10 +135,16 @@ export function bookPage({ lang, t, base, book, series, articles }) {
         </div>
       </div>
     </div>
+    ${book.seo?.copy[lang] ? `<section class="reading-column annotation"><h2>${escape(book.seo.copy[lang].primaryTopic)}</h2>
+      <p>${escape(book.seo.copy[lang].seoDescription)}</p><p>${escape(book.seo.copy[lang].readerAudience)}</p></section>` : ''}
     ${book.details ? `<section class="reading-column annotation"><h2>${t.annotation}</h2>
       <div lang="${escape(language)}">${book.details.description.split(/\n+/).map(paragraph => `<p>${escape(paragraph)}</p>`).join('')}</div>
       <a class="source" href="${escape(book.url)}">${t.source}</a>
     </section>` : ''}
+    ${translations.length ? `<section class="reading-column annotation"><h2>${t.bookLanguage}</h2><ul>${translations.map(item =>
+      `<li><a href="${base}${bookPath(item.language, item.id)}" hreflang="${escape(item.language)}" lang="${escape(item.language)}">${escape(item.title)}</a></li>`).join('')}</ul></section>` : ''}
+    ${sameSeries.length ? `<section class="reading-column annotation"><h2>${t.series}</h2><ul>${sameSeries.map(item =>
+      `<li><a href="${base}${bookPath(lang, item.id)}" lang="${escape(item.language ?? lang)}">${escape(item.title)}</a></li>`).join('')}</ul></section>` : ''}
     ${articles.length ? `<section class="reading-column annotation"><h2>${t.journalRelated}</h2>${articleLinks(articles, base)}</section>` : ''}
   </div>`;
 }
@@ -141,10 +157,17 @@ export function articleLinks(articles, base) {
 }
 
 export function journalHome({ lang, t, base, articles }) {
+  const groups = new Map();
+  for (const article of articles) {
+    if (!groups.has(article.cluster)) groups.set(article.cluster, []);
+    groups.get(article.cluster).push(article);
+  }
   return `<div class="container journal-page">
     <div class="page-heading"><h1>${journalName}</h1><p>${t.journalIntro}</p></div>
     <div class="journal-body">
-      ${articles.length ? articleLinks(articles, base) : `<p>${t.journalEmpty}</p>`}
+      ${articles.length ? [...groups].map(([cluster, items]) =>
+        cluster ? `<section><h2>${escape(cluster)}</h2>${articleLinks(items, base)}</section>` : articleLinks(items, base)).join('')
+        : `<p>${t.journalEmpty}</p>`}
       <a class="text-link" href="${base}${journalPath(lang)}rss.xml">${t.rss}${icon('external')}</a>
     </div>
   </div>`;

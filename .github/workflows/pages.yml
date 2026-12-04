@@ -35,6 +35,14 @@ jobs:
         run: npm run build
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
+          INDEXNOW_KEY: ${{ steps.pages.outcome == 'success' && vars.INDEXNOW_ENABLED == 'true' && vars.INDEXNOW_KEY || '' }}
+      - name: SEO audit
+        run: npm run seo:audit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-audit
+          path: seo-report/
       - name: Upload website
         if: steps.pages.outcome == 'success'
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
@@ -44,6 +52,8 @@ jobs:
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
+    outputs:
+      site_url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -55,3 +65,42 @@ jobs:
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+
+  indexnow:
+    if: vars.INDEXNOW_ENABLED == 'true' && github.ref == 'refs/heads/main'
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    env:
+      SITE_URL: ${{ needs.deploy.outputs.site_url }}
+      INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: seo-audit
+          path: seo-report
+      - name: Load last acknowledged URLs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo '{}' > previous.json
+          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=indexnow-state" --jq '[.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main")] | sort_by(.created_at) | last | .workflow_run.id // empty')
+          if [ -n "$run_id" ]; then
+            gh run download "$run_id" -n indexnow-state -D prior
+            cp prior/acknowledged.json previous.json
+          fi
+      - name: Submit changed canonical URLs
+        run: node scripts/indexnow.mjs previous.json seo-report/manifest.json acknowledged.json
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('acknowledged.json') != ''
+        with:
+          name: indexnow-state
+          path: acknowledged.json
+          retention-days: 90
