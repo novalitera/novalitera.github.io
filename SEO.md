@@ -110,3 +110,8 @@ kritickou chybu. Sitemap byla načtena jako XML. Chromium prošlo 18 kontrol
 na šířkách 375 a 1280 px pro úvodní stránky všech jazyků a vybrané detaily,
 sérii a článek. Kontroly pokryly hlavní nadpis, vodorovné přetékání
 a načtené obrázky. Jde o kontrolu sestavení, nikoli měření z návštěvnosti.
+
+Produkční workflow má aktivní výchozí nastavení IndexNow a veřejný ověřovací
+klíč. Pokud je třeba odesílání pozastavit, nastavte `INDEXNOW_ENABLED=false`.
+Proměnná `INDEXNOW_KEY` může přepsat výchozí veřejný klíč. Testy a pull requesty
+IndexNow neodesílají.
