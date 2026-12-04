@@ -15,7 +15,8 @@ export function parseArticle(text, { lang, slug, bookIds }) {
   return { lang, slug, title, summary, publishedOn, updatedOn, cluster, status, books, body };
 }
 
-export async function readJournal(root, languages, bookIds) {
+export async function readJournal(root, languages, bookIds, now = new Date()) {
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Prague' }).format(now);
   const lists = await Promise.all(languages.map(async lang => {
     const dir = new URL(`${lang}/`, root);
     const files = await readdir(dir).catch(error => {
@@ -26,7 +27,7 @@ export async function readJournal(root, languages, bookIds) {
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*\.md$/.test(name)) throw new Error(`Invalid journal filename: ${name}`);
       return parseArticle(await readFile(new URL(name, dir), 'utf8'), { lang, slug: name.slice(0, -3), bookIds });
     }));
-    return parsed.filter(article => article.status === 'published')
+    return parsed.filter(article => article.status === 'published' && article.publishedOn <= today)
       .sort((a, b) => b.publishedOn.localeCompare(a.publishedOn) || a.slug.localeCompare(b.slug));
   }));
   return lists.flat();

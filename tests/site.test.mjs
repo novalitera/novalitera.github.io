@@ -28,8 +28,8 @@ const read = path => readFile(new URL(path, dist), 'utf8');
 const readPage = path => read(path + 'index.html');
 const schema = html => JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1])['@graph'][2];
 
-function article({ title, status = 'published', body = '## A heading\n\nRelated *reading*.' }) {
-  const metadata = { title, status, summary: 'A & B', publishedOn: '2026-07-14', books: [original.id] };
+function article({ title, status = 'published', publishedOn = '2026-07-14', body = '## A heading\n\nRelated *reading*.' }) {
+  const metadata = { title, status, summary: 'A & B', publishedOn, books: [original.id] };
   return `---\n${JSON.stringify(metadata)}\n---\n${body}\n`;
 }
 
@@ -38,6 +38,8 @@ before(async () => {
   await writeFile(new URL('en/sample.md', journalRoot), article({ title: 'Test article' }));
   await writeFile(new URL('cs/sample.md', journalRoot), article({ title: 'Testovací článek' }));
   await writeFile(new URL('cs/private-draft.md', journalRoot), article({ title: 'Private fixture', status: 'draft' }));
+  await writeFile(new URL('en/future.md', journalRoot),
+    article({ title: 'Future publication', publishedOn: '2099-01-01' }));
   await build({ output: dist, journalRoot, siteUrl: site });
 });
 after(() => rm(fixture, { recursive: true, force: true }));
@@ -124,6 +126,7 @@ test('multilingual Journal publishes versioned feeds, related links and only rea
   assert.equal((sitemap.match(/<loc>/g) || []).length, 57);
   assert.ok(sitemap.includes(`<loc>${site}cs/journal/sample/</loc>`));
   assert.ok(!sitemap.includes('private-draft'));
+  assert.ok(!sitemap.includes('/future/'));
   assert.ok((await read('robots.txt')).includes(`Sitemap: ${site}sitemap.xml`));
 });
 

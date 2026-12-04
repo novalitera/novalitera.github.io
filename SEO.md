@@ -50,7 +50,9 @@ vyhledávací služby a ověřuje se samostatně v jejím nástroji.
 konceptů s vazbou na knihy a příbuzné náměty. Kalendář používá 14denní odstup
 od schválení plánu. Redaktor vybere námět, doplní zdroje, rozpracuje text v
 Markdownu, ověří oprávnění k případným ukázkám a teprve při schválení změní
-stav na `published` pro konkrétní jazyk a datum vydání. Soubor plánu je mimo
+stav na `published` pro konkrétní jazyk a datum vydání. Sestavení zahrne
+pouze schválené články, jejichž datum v časové zóně Europe/Prague nastalo.
+Na den vydání spusťte nasazení z hlavní větve. Soubor plánu je mimo
 výstup webu. Volitelné pole `cluster` seskupuje publikované články v přehledu.
 
 ## Kontroly a provoz
@@ -71,7 +73,8 @@ varování. Terénní Core Web Vitals vyžadují reálná měření návštěvno
 Search Console a Bing mají po nasazení používat
 `https://novalitera.github.io/sitemap.xml`. Zachované ověřovací soubory
 se kopírují z kořene repozitáře. `robots.txt` dovoluje procházení veřejných
-stránek vyhledávacím robotům. Přístup trénovacích robotů je samostatné
+stránek vyhledávacím robotům. Například OAI-SearchBot slouží
+vyhledávání a GPTBot trénování. Přístup lze řídit pro každý typ samostatně. Přístup trénovacích robotů je samostatné
 redakční rozhodnutí a toto vydání aktuální politiku nemění.
 
 ### IndexNow
@@ -99,3 +102,11 @@ pracuje s daty služeb, slouží k internímu vyhodnocení a při nepřítomnost
 oprávnění uvádí stav `unavailable`. Pro rozpad podle jazyka a typu
 obsahu lze párovat URL z API s kanonickými cestami z auditu. Data zemí v
 Search Console vyjadřují trh návštěvníka. Jazyk publikace plyne z údajů webu.
+
+### Ověření změny
+
+Lokální audit evidoval 180 stránek, 60 kanonických URL, 30 knih a žádnou
+kritickou chybu. Sitemap byla načtena jako XML. Chromium prošlo 18 kontrol
+na šířkách 375 a 1280 px pro úvodní stránky všech jazyků a vybrané detaily,
+sérii a článek. Kontroly pokryly hlavní nadpis, vodorovné přetékání
+a načtené obrázky. Jde o kontrolu sestavení, nikoli měření z návštěvnosti.
