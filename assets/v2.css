@@ -74,6 +74,8 @@
 .back-link { margin-top: 2rem; }
 .detail-grid { display: grid; grid-template-columns: minmax(200px, 340px) minmax(0, 1fr); gap: clamp(1.5rem, 6vw, 6rem); align-items: start; padding: 2.2rem 0 3.5rem; }
 .detail-cover { display: grid; place-items: center; padding: clamp(.8rem, 2vw, 1.75rem); }
+.detail-copy .detail-next { margin-top: .75rem; min-height: 44px; background: transparent; color: var(--ink); }
+.detail-copy .detail-next:hover, .detail-copy .detail-next:focus-visible { background: var(--gold); outline-color: var(--ink); }
 .detail-copy h1 { font-size: clamp(2.5rem, 5vw, 5rem); margin: .55rem 0 .72rem; }
 .detail-author { font-size: 1.1rem; }
 .book-facts { margin: 1.25rem 0 0; }

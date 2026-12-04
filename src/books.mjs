@@ -22,7 +22,9 @@ export async function readBooks(root) {
   for (const [workId, work] of Object.entries(works)) {
     if (!/^[a-z0-9-]+$/.test(workId) || (work.updatedOn !== undefined && !validDate(work.updatedOn))) throw new Error('Invalid work identifier');
     for (const [lang, id] of Object.entries(work.editions)) {
-      if (bibliography.get(id)?.language !== lang || metadata.has(id) || !work.copy[lang]?.seoDescription?.trim()) {
+      const updatedOn = work.copy[lang]?.updatedOn;
+      if ((updatedOn !== undefined && (!validDate(updatedOn) || (work.updatedOn && updatedOn < work.updatedOn))) ||
+          bibliography.get(id)?.language !== lang || metadata.has(id) || !work.copy[lang]?.seoDescription?.trim()) {
         throw new Error(`Invalid edition association: ${workId}/${lang}`);
       }
       metadata.set(id, { workId, languageEditionId: id, ...work });

@@ -1,4 +1,4 @@
-import { card, cover, formatDate, isFree } from './books.mjs';
+import { card, cover, formatDate, isFree, primaryBookPath } from './books.mjs';
 import { facets } from './filters.mjs';
 import { genreLabel } from './genres.mjs';
 import { icon } from './icons.mjs';
@@ -114,6 +114,9 @@ export function bookPage({ lang, t, base, book, series, articles, seriesUrl, tra
   const language = book.language ?? lang;
   const display = new Intl.DisplayNames([lang], { type: 'language' });
   const date = book.details?.publishedOn;
+  const next = lang === 'cs' && book.id === 'q8olEgAAQBAJ'
+    ? sameSeries.find(item => item.position === 2 && item.language === book.language)
+    : undefined;
   const free = isFree(book);
   return `<div class="container detail-page">
     <a class="back-link text-link" href="${base}${localPath(lang, 'catalog/')}#series-${series.id}">← ${t.catalogBack}</a>
@@ -131,6 +134,7 @@ export function bookPage({ lang, t, base, book, series, articles, seriesUrl, tra
         </dl>
         <div id="read">
           <a class="button" href="${escape(book.url)}">${free ? t.readFree : t.distributor}${icon('external')}</a>
+          ${next ? `<div><a class="button detail-next" href="${base}${primaryBookPath(next, [lang])}">Pokračovat druhým dílem${icon('arrow')}</a></div>` : ''}
           ${free ? `<p class="market-note">${t.freeMarket.replace('{date}', formatDate(book.details.free.checkedOn, lang))}</p>` : ''}
         </div>
       </div>

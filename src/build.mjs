@@ -136,7 +136,8 @@ export async function build({ output = new URL('dist/', root), journalRoot = new
 
     for (const article of localArticles) {
       const path = journalPath(lang, article.slug);
-      await page(lang, t, path, translatedArticles.get(article.slug), `${article.title} — ${journalName}`, article.summary,
+      await page(lang, t, path, translatedArticles.get(article.slug), article.seoTitle ?? `${article.title} — ${journalName}`,
+        article.seoDescription ?? article.summary,
         journalArticle({ lang, t, base: fromRoot(path), article, books: article.books.map(id => booksById.get(id)) }), {
           '@type': 'BlogPosting', headline: article.title, description: article.summary, url: absolute(path),
           inLanguage: lang, datePublished: article.publishedOn,
@@ -166,7 +167,7 @@ export async function build({ output = new URL('dist/', root), journalRoot = new
         return page(lang, t, path, path === canonicalPath ? bookAlternates : {}, title, description,
           bookPage({ lang, t, base: fromRoot(path), book, series, translations, sameSeries, seriesUrl,
             articles: articlesByBook.get(`${lang}:${book.id}`) ?? [] }),
-          bookSchema(book, series, absolute(canonicalPath), absolute, seriesUrl), { canonicalPath, lastmod: book.seo?.updatedOn,
+          bookSchema(book, series, absolute(canonicalPath), absolute, seriesUrl), { canonicalPath, lastmod: copy?.updatedOn ?? book.seo?.updatedOn,
             localeNavigation: alternatesFor(`books/${book.id}/`), type: 'book', image: coverPath(book) });
       }));
     }

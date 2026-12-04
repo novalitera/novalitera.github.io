@@ -165,3 +165,34 @@ test('privacy policies use the shared locale, footer and sitemap', async () => {
     assert.ok((await read('sitemap.xml')).includes(`<loc>${site}${path}</loc>`));
   }
 });
+
+test('one Czech pilot CTA follows the store link and targets the canonical second volume', async () => {
+  const pilot = await readPage(bookPath('cs', 'q8olEgAAQBAJ'));
+  const actions = pilot.slice(pilot.indexOf('<div id="read">'), pilot.indexOf('class="reading-column annotation"'));
+  assert.match(actions, /id=q8olEgAAQBAJ[\s\S]*class="button detail-next" href="\.\.\/\.\.\/\.\.\/cs\/books\/t9smEgAAQBAJ\/">Pokračovat druhým dílem/);
+  assert.equal((pilot.match(/class="button detail-next"/g) || []).length, 1);
+  for (const [lang, id] of [['en', 'q8olEgAAQBAJ'], ['en', 'Vp8sEgAAQBAJ'], ['cs', 't9smEgAAQBAJ']]) {
+    assert.ok(!(await readPage(bookPath(lang, id))).includes('button detail-next'));
+  }
+});
+
+test('repeat builds preserve the sitemap including the five edition dates', async () => {
+  const output = new URL('repeated-dist/', fixture);
+  const baseline = await read('sitemap.xml');
+  assert.match(baseline, /<loc>[^<]+\/cs\/books\/q8olEgAAQBAJ\/<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+  await build({ output, journalRoot, siteUrl: site });
+  assert.equal(await readFile(new URL('sitemap.xml', output), 'utf8'), baseline);
+});
+
+test('Journal SEO fields preserve the editorial H1 and canonical address', async () => {
+  const articleDist = new URL('article-dist/', fixture);
+  await build({ output: articleDist, siteUrl: site });
+  const path = journalPath('cs', 'life-as-a-millennial');
+  const html = await readFile(new URL(path + 'index.html', articleDist), 'utf8');
+  const title = 'Dospělost bez návodu: satirická knižní série Ze života mileniála | NOVALITERA';
+  const description = 'Kde začít se satirickou knižní sérií Ze života mileniála? Novalitera Journal představuje eseje Michala Tichého o bydlení, práci a dospělosti.';
+  for (const part of ['<h1>Dospělost bez návodu</h1>', `<title>${title}</title>`,
+    `name="description" content="${description}"`, `property="og:title" content="${title}"`,
+    `property="og:description" content="${description}"`, `property="og:url" content="${site}${path}"`,
+    `rel="canonical" href="${site}${path}"`]) assert.ok(html.includes(part), part);
+});
