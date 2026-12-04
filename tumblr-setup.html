@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Připojení Tumblru — NOVALITERA</title>
+</head>
+<body>
+<main>
+<h1>Dokončení připojení Tumblru</h1>
+<p>Balíček se odemkne přímo v tomto prohlížeči. Tato stránka údaje neodesílá.</p>
+<p><label>Zašifrovaný balíček z druhého běhu GitHub Actions<br>
+<textarea id="bundle" rows="4" cols="55" autocomplete="off" spellcheck="false"></textarea>
+</label></p>
+<p><label>Tumblr Consumer Secret <input id="secret" type="password" autocomplete="off"></label></p>
+<button type="button" id="open">Odemknout balíček</button>
+<p id="message" role="status"></p>
+<label id="output" hidden>Hodnota pro GitHub Secret TUMBLR_OAUTH1<br>
+<textarea id="result" rows="5" cols="55" readonly autocomplete="off" spellcheck="false"></textarea>
+</label>
+</main>
+<script>
+  const byId = id => document.getElementById(id);
+  const bytes = value => Uint8Array.from(atob(value.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+  byId('open').addEventListener('click', async () => {
+    byId('result').value = '';
+    byId('output').hidden = true;
+    byId('message').textContent = '';
+    try {
+      const sealed = byId('bundle').value.trim();
+      if (!/^v1\.[A-Za-z0-9_-]{16}\.[A-Za-z0-9_-]{20,8192}$/.test(sealed)) throw new Error();
+      const [, iv, encrypted] = sealed.split('.');
+      const secret = byId('secret').value.trim();
+      const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('NOVALITERA Tumblr browser setup v1\n' + secret));
+      const key = await crypto.subtle.importKey('raw', digest, 'AES-GCM', false, ['decrypt']);
+      const decoded = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(iv) }, key, bytes(encrypted));
+      const credentials = JSON.parse(new TextDecoder().decode(decoded));
+      if (!['consumerKey', 'consumerSecret', 'token', 'tokenSecret'].every(name =>
+        typeof credentials[name] === 'string' && credentials[name])) throw new Error();
+      byId('result').value = JSON.stringify(credentials);
+      byId('output').hidden = false;
+      byId('message').textContent = 'Zkopírujte výsledek přímo do prostředí marketing-live v GitHubu.';
+    } catch {
+      byId('message').textContent = 'Balíček se nepodařilo odemknout. Zkontrolujte kód z fáze finish a Consumer Secret.';
+    } finally {
+      byId('secret').value = '';
+    }
+  });
+</script>
+</body>
+</html>
