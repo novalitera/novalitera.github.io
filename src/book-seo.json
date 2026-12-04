@@ -1,0 +1,224 @@
+{
+  "millennial-1": {
+    "editions": {
+      "ru": "6xUuEgAAQBAJ",
+      "cs": "q8olEgAAQBAJ",
+      "en": "Vp8sEgAAQBAJ",
+      "fr": "eg8uEgAAQBAJ",
+      "es": "Mu4tEgAAQBAJ"
+    },
+    "copy": {
+      "cs": {
+        "primaryTopic": "Život po aktualizaci",
+        "seoDescription": "Satirické eseje o bydlení, práci a rodině ve světě, kde se pravidla dospělosti změnila dřív než naše očekávání.",
+        "readerAudience": "Čtenáři společenské satiry a esejů o každodenním životě."
+      },
+      "en": {
+        "primaryTopic": "Adulthood after the update",
+        "seoDescription": "Satirical essays on housing, work and family life when the familiar advice about growing up no longer fits the world it describes.",
+        "readerAudience": "Readers of social satire and essays about everyday life."
+      },
+      "es": {
+        "primaryTopic": "La vida adulta tras la actualización",
+        "seoDescription": "Ensayos satíricos sobre vivienda, trabajo y familia cuando los consejos de siempre ya no sirven para orientarse en la vida adulta.",
+        "readerAudience": "Lectores de sátira social y de ensayos sobre la vida cotidiana."
+      },
+      "fr": {
+        "primaryTopic": "Devenir adulte après la mise à jour",
+        "seoDescription": "Des essais satiriques sur le logement, le travail et la famille, quand les conseils d’hier ne suffisent plus pour trouver sa place.",
+        "readerAudience": "Lectrices et lecteurs de satire sociale et d’essais sur la vie quotidienne."
+      },
+      "ru": {
+        "primaryTopic": "Взрослая жизнь после обновления",
+        "seoDescription": "Сатирические эссе о жилье, работе и семье, когда привычные советы о взрослой жизни перестают работать.",
+        "readerAudience": "Для читателей социальной сатиры и эссе о повседневной жизни."
+      }
+    },
+    "updatedOn": "2026-12-04"
+  },
+  "millennial-2": {
+    "editions": {
+      "ru": "TTUwEgAAQBAJ",
+      "cs": "t9smEgAAQBAJ",
+      "en": "3J8sEgAAQBAJ",
+      "fr": "rQ8uEgAAQBAJ",
+      "es": "BgkuEgAAQBAJ"
+    },
+    "copy": {
+      "cs": {
+        "primaryTopic": "Bydlení a generační past",
+        "seoDescription": "Satirický pohled na dostupnost bydlení a na sliby, které přestávají platit, jakmile se člověk rozhlédne po bytě.",
+        "readerAudience": "Čtenáři společenské satiry a esejů o každodenním životě."
+      },
+      "en": {
+        "primaryTopic": "Housing and the generation locked out",
+        "seoDescription": "A satire on housing affordability and the distance between doing everything right and finding somewhere you can afford to live.",
+        "readerAudience": "Readers of social satire and essays about everyday life."
+      },
+      "es": {
+        "primaryTopic": "Una generación sin acceso a la vivienda",
+        "seoDescription": "Una sátira sobre lo que cuesta encontrar casa y la distancia entre cumplir todas las expectativas y poder pagar un alquiler.",
+        "readerAudience": "Lectores de sátira social y de ensayos sobre la vida cotidiana."
+      },
+      "fr": {
+        "primaryTopic": "Une génération à la porte du logement",
+        "seoDescription": "Une satire sur l’accès au logement et sur l’écart entre le parcours qu’on nous conseille et le prix du moindre appartement.",
+        "readerAudience": "Lectrices et lecteurs de satire sociale et d’essais sur la vie quotidienne."
+      },
+      "ru": {
+        "primaryTopic": "Жильё и поколение в ловушке",
+        "seoDescription": "Сатира о доступности жилья и о том, как трудно найти квартиру, даже если ты старательно следовал всем советам.",
+        "readerAudience": "Для читателей социальной сатиры и эссе о повседневной жизни."
+      }
+    },
+    "updatedOn": "2026-12-04"
+  },
+  "millennial-3": {
+    "editions": {
+      "ru": "SDcwEgAAQBAJ",
+      "cs": "A-QmEgAAQBAJ",
+      "en": "I6EsEgAAQBAJ",
+      "fr": "_A8uEgAAQBAJ",
+      "es": "8QkuEgAAQBAJ"
+    },
+    "copy": {
+      "cs": {
+        "primaryTopic": "Práce, která nikdy nekončí",
+        "seoDescription": "Satira o přesčasech, digitalizaci a úspoře času, která v pracovním kalendáři zanechává hlavně další schůzky.",
+        "readerAudience": "Čtenáři společenské satiry a esejů o každodenním životě."
+      },
+      "en": {
+        "primaryTopic": "Work without an off switch",
+        "seoDescription": "A satire on overtime and digital work, where tools that promise to free up your day somehow leave you with another meeting.",
+        "readerAudience": "Readers of social satire and essays about everyday life."
+      },
+      "es": {
+        "primaryTopic": "Cuando el trabajo no termina",
+        "seoDescription": "Una sátira sobre las horas extra y las herramientas digitales que prometen ahorrar tiempo y acaban llenando la agenda.",
+        "readerAudience": "Lectores de sátira social y de ensayos sobre la vida cotidiana."
+      },
+      "fr": {
+        "primaryTopic": "Le travail sans bouton d’arrêt",
+        "seoDescription": "Une satire sur les heures supplémentaires et les outils numériques qui devaient libérer du temps et remplissent nos agendas.",
+        "readerAudience": "Lectrices et lecteurs de satire sociale et d’essais sur la vie quotidienne."
+      },
+      "ru": {
+        "primaryTopic": "Работа без выключателя",
+        "seoDescription": "Сатира о переработках и цифровых инструментах, которые обещают освободить время, а вместо этого заполняют календарь.",
+        "readerAudience": "Для читателей социальной сатиры и эссе о повседневной жизни."
+      }
+    },
+    "updatedOn": "2026-12-04"
+  },
+  "millennial-4": {
+    "editions": {
+      "ru": "SDgwEgAAQBAJ",
+      "cs": "mB4nEgAAQBAJ",
+      "en": "06EsEgAAQBAJ",
+      "fr": "oxEuEgAAQBAJ",
+      "es": "TwouEgAAQBAJ"
+    },
+    "copy": {
+      "cs": {
+        "primaryTopic": "Ekologie a spotřeba",
+        "seoDescription": "Satirické eseje o klimatické odpovědnosti, zeleném nakupování a rozporu mezi opravováním věcí a jejich neustálou výměnou.",
+        "readerAudience": "Čtenáři společenské satiry a esejů o každodenním životě."
+      },
+      "en": {
+        "primaryTopic": "The contradictions of green consumption",
+        "seoDescription": "Satirical essays on climate responsibility and buying greener, asking what happens when replacing things starts to pass for repairing the world.",
+        "readerAudience": "Readers of social satire and essays about everyday life."
+      },
+      "es": {
+        "primaryTopic": "Las contradicciones del consumo verde",
+        "seoDescription": "Ensayos satíricos sobre responsabilidad climática y hábitos de consumo: ¿por qué a veces parece más ecológico comprar que reparar?",
+        "readerAudience": "Lectores de sátira social y de ensayos sobre la vida cotidiana."
+      },
+      "fr": {
+        "primaryTopic": "Les contradictions de la consommation verte",
+        "seoDescription": "Des essais satiriques sur la responsabilité climatique et les achats verts, entre l’envie de réparer et l’incitation à remplacer.",
+        "readerAudience": "Lectrices et lecteurs de satire sociale et d’essais sur la vie quotidienne."
+      },
+      "ru": {
+        "primaryTopic": "Противоречия зелёного потребления",
+        "seoDescription": "Сатирические эссе об экологической ответственности и покупках, которые кажутся разумнее ремонта старых вещей.",
+        "readerAudience": "Для читателей социальной сатиры и эссе о повседневной жизни."
+      }
+    },
+    "updatedOn": "2026-12-04"
+  },
+  "millennial-5": {
+    "editions": {
+      "ru": "TTswEgAAQBAJ",
+      "cs": "rZInEgAAQBAJ",
+      "en": "WKMsEgAAQBAJ",
+      "fr": "SxIuEgAAQBAJ",
+      "es": "FQsuEgAAQBAJ"
+    },
+    "copy": {
+      "cs": {
+        "primaryTopic": "Život řízený algoritmy",
+        "seoDescription": "Satira o doporučovacích systémech a skóre, která rozhodují o tom, co čteme, kam jedeme a jak posuzujeme vlastní život.",
+        "readerAudience": "Čtenáři společenské satiry a esejů o každodenním životě."
+      },
+      "en": {
+        "primaryTopic": "Life by recommendation",
+        "seoDescription": "A satire on algorithms, ratings and the quiet ways recommendations shape what we read, where we go and how we judge ourselves.",
+        "readerAudience": "Readers of social satire and essays about everyday life."
+      },
+      "es": {
+        "primaryTopic": "La vida según el algoritmo",
+        "seoDescription": "Una sátira sobre recomendaciones y puntuaciones que acaban dictando lo que leemos, adónde vamos y cómo nos juzgamos.",
+        "readerAudience": "Lectores de sátira social y de ensayos sobre la vida cotidiana."
+      },
+      "fr": {
+        "primaryTopic": "La vie selon les algorithmes",
+        "seoDescription": "Une satire sur les recommandations et les notes qui orientent nos lectures, nos trajets et jusqu’au regard que nous portons sur nous-mêmes.",
+        "readerAudience": "Lectrices et lecteurs de satire sociale et d’essais sur la vie quotidienne."
+      },
+      "ru": {
+        "primaryTopic": "Жизнь по рекомендации алгоритма",
+        "seoDescription": "Сатира об алгоритмах и рейтингах, которые влияют на наши маршруты, выбор книг и представления о самих себе.",
+        "readerAudience": "Для читателей социальной сатиры и эссе о повседневной жизни."
+      }
+    },
+    "updatedOn": "2026-12-04"
+  },
+  "millennial-6": {
+    "editions": {
+      "ru": "hTwwEgAAQBAJ",
+      "cs": "GronEgAAQBAJ",
+      "en": "waMsEgAAQBAJ",
+      "fr": "pxIuEgAAQBAJ",
+      "es": "qg0uEgAAQBAJ"
+    },
+    "copy": {
+      "cs": {
+        "primaryTopic": "Blízkost v době seznamovacích aplikací",
+        "seoDescription": "Satirický pohled na vztahy, psychologický slovník a snahu najít lidskou blízkost mezi formuláři a profily.",
+        "readerAudience": "Čtenáři společenské satiry a esejů o každodenním životě."
+      },
+      "en": {
+        "primaryTopic": "Intimacy in the age of dating apps",
+        "seoDescription": "A satire on dating profiles, therapy language and the search for intimacy in a world that wants every relationship to come with a diagnosis.",
+        "readerAudience": "Readers of social satire and essays about everyday life."
+      },
+      "es": {
+        "primaryTopic": "La intimidad en tiempos de aplicaciones",
+        "seoDescription": "Una sátira sobre perfiles de citas, lenguaje terapéutico y el intento de recuperar la cercanía cuando todo invita a evaluar al otro.",
+        "readerAudience": "Lectores de sátira social y de ensayos sobre la vida cotidiana."
+      },
+      "fr": {
+        "primaryTopic": "L’intimité à l’heure des applis de rencontre",
+        "seoDescription": "Une satire sur les profils de rencontre, le vocabulaire de la thérapie et la difficulté de se rapprocher quand tout pousse à s’évaluer.",
+        "readerAudience": "Lectrices et lecteurs de satire sociale et d’essais sur la vie quotidienne."
+      },
+      "ru": {
+        "primaryTopic": "Близость в эпоху приложений для знакомств",
+        "seoDescription": "Сатира о знакомствах, языке психотерапии и поиске близости в мире, где друг друга сначала оценивают по анкете.",
+        "readerAudience": "Для читателей социальной сатиры и эссе о повседневной жизни."
+      }
+    },
+    "updatedOn": "2026-12-04"
+  }
+}

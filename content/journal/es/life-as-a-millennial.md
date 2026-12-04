@@ -1,5 +1,5 @@
 ---
-{"title":"La vida adulta sin manual","summary":"Por dónde empezar con De la vida de un milénial, la serie de seis volúmenes de ensayos satíricos de Michal Tichý sobre la generación Y.","publishedOn":"2026-12-02","status":"published","books":["Mu4tEgAAQBAJ"]}
+{"title":"La vida adulta sin manual","summary":"Por dónde empezar con De la vida de un milénial, la serie de seis volúmenes de ensayos satíricos de Michal Tichý sobre la generación Y.","publishedOn":"2026-12-02","status":"published","books":["Mu4tEgAAQBAJ"],"cluster":"De la vida de un milénial"}
 ---
 
 Trabaja duro, ahorra para comprar una casa y lo demás llegará solo. ¿Qué ocurre cuando las expectativas de siempre se mantienen pero las condiciones de la vida adulta cambian? De ahí parte Michal Tichý en *De la vida de un milénial*.

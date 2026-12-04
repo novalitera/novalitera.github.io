@@ -28,8 +28,8 @@ const read = path => readFile(new URL(path, dist), 'utf8');
 const readPage = path => read(path + 'index.html');
 const schema = html => JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1])['@graph'][2];
 
-function article({ title, status = 'published', body = '## A heading\n\nRelated *reading*.' }) {
-  const metadata = { title, status, summary: 'A & B', publishedOn: '2026-07-14', books: [original.id] };
+function article({ title, status = 'published', publishedOn = '2026-07-14', body = '## A heading\n\nRelated *reading*.' }) {
+  const metadata = { title, status, summary: 'A & B', publishedOn, books: [original.id] };
   return `---\n${JSON.stringify(metadata)}\n---\n${body}\n`;
 }
 
@@ -38,6 +38,8 @@ before(async () => {
   await writeFile(new URL('en/sample.md', journalRoot), article({ title: 'Test article' }));
   await writeFile(new URL('cs/sample.md', journalRoot), article({ title: 'Testovací článek' }));
   await writeFile(new URL('cs/private-draft.md', journalRoot), article({ title: 'Private fixture', status: 'draft' }));
+  await writeFile(new URL('en/future.md', journalRoot),
+    article({ title: 'Future publication', publishedOn: '2099-01-01' }));
   await build({ output: dist, journalRoot, siteUrl: site });
 });
 after(() => rm(fixture, { recursive: true, force: true }));
@@ -48,7 +50,7 @@ test('original series and metadata stay intact and five complete books are verif
     assert.deepEqual(group.map(book => book.position), [1, 2, 3, 4, 5, 6]);
     assert.ok(group.every(book => book.language === catalog.series.find(item => item.id === id).language));
     for (const book of group) {
-      const { details, hasLargeCover, ...preserved } = book;
+      const { details, hasLargeCover, seo, ...preserved } = book;
       assert.deepEqual(preserved, catalog.books.find(entry => entry.id === book.id));
       assert.ok(details.description && details.publishedOn && hasLargeCover);
       await access(new URL(`assets/covers-large/${book.id}.webp`, dist));
@@ -82,9 +84,14 @@ test('home, catalog and book details render in all five languages', async () => 
     for (const book of books) {
       const path = bookPath(lang, book.id);
       const html = await readPage(path);
-      assert.ok(html.includes(`rel="canonical" href="${site}${path}"`));
-      for (const locale of languages) {
-        assert.ok(html.includes(`hreflang="${locale}" href="${site}${bookPath(locale, book.id)}"`));
+      assert.ok(html.includes(`rel="canonical" href="${site}${bookPath(book.language, book.id)}"`));
+      const alternates = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)];
+      if (lang === book.language) {
+        for (const [locale, id] of Object.entries(book.seo.editions)) {
+          assert.ok(alternates.some(([, code, href]) => code === locale && href === site + bookPath(locale, id)));
+        }
+      } else {
+        assert.equal(alternates.length, 0);
       }
       assert.ok(html.includes(`href="${book.url}"`));
       assert.ok(html.includes('class="reading-column annotation"'));
@@ -116,9 +123,10 @@ test('multilingual Journal publishes versioned feeds, related links and only rea
   await assert.rejects(readPage('cs/journal/private-draft/'), { code: 'ENOENT' });
 
   const sitemap = await read('sitemap.xml');
-  assert.equal((sitemap.match(/<loc>/g) || []).length, 172);
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 57);
   assert.ok(sitemap.includes(`<loc>${site}cs/journal/sample/</loc>`));
   assert.ok(!sitemap.includes('private-draft'));
+  assert.ok(!sitemap.includes('/future/'));
   assert.ok((await read('robots.txt')).includes(`Sitemap: ${site}sitemap.xml`));
 });
 

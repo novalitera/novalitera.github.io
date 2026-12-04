@@ -1,5 +1,5 @@
 ---
-{"title":"Dospělost bez návodu","summary":"Kde začít se sérií Ze života mileniála, šesti svazky satirických esejů Michala Tichého o dospělosti generace Y.","publishedOn":"2026-12-02","status":"published","books":["q8olEgAAQBAJ"]}
+{"title":"Dospělost bez návodu","summary":"Kde začít se sérií Ze života mileniála, šesti svazky satirických esejů Michala Tichého o dospělosti generace Y.","publishedOn":"2026-12-02","status":"published","books":["q8olEgAAQBAJ"],"cluster":"Ze života mileniála"}
 ---
 
 Poctivě pracuj, našetři si na byt a všechno ostatní už přijde samo. Co se stane, když se společenská očekávání drží starého návodu, ale podmínky se mezitím změnily? Právě do téhle mezery míří Michal Tichý v sérii *Ze života mileniála*.

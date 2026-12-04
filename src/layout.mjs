@@ -18,20 +18,24 @@ const profileLabels = { en: 'Social profiles', cs: 'Sociální sítě', es: 'Red
 export const alternatesFor = suffix => Object.fromEntries(Object.keys(languages).map(lang => [lang, localPath(lang, suffix)]));
 
 export function layout({ site, lang, t, path, alternates, title, description, main, schema,
-  type = 'website', image, scripts = [] }) {
+  type = 'website', image, scripts = [], canonicalPath = path, localeNavigation = alternates }) {
   const base = fromRoot(path);
   const absolute = destination => escape(new URL(destination, site).href);
-  const canonical = absolute(path);
+  const canonical = absolute(canonicalPath);
   const cover = image || 'assets/social.jpg';
   const brand = `<a class="brand" href="${base}${localPath(lang)}"><img src="${base}assets/logo.svg" width="38" height="38" alt=""><span>NOVALITERA</span></a>`;
   const localeLinks = Object.entries(languages).map(([code, name]) =>
-    `<li><a href="${base}${alternates[code] ?? localPath(code, 'journal/')}" lang="${code}" hreflang="${code}"${lang === code ? ' aria-current="page"' : ''}>${name}</a></li>`).join('');
+    `<li><a href="${base}${localeNavigation[code] ?? localPath(code, 'journal/')}" lang="${code}" hreflang="${code}"${lang === code ? ' aria-current="page"' : ''}>${name}</a></li>`).join('');
+  const breadcrumb = path ? { '@type': 'BreadcrumbList', '@id': absolute(path) + '#breadcrumbs',
+    itemListElement: [{ '@type': 'ListItem', position: 1, name: 'NOVALITERA', item: absolute(localPath(lang)) },
+      { '@type': 'ListItem', position: 2, name: title, item: absolute(path) }] } : undefined;
   const proof = {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'Organization', '@id': `${site.href}#publisher`, name: 'NOVALITERA', url: site.href, slogan: 'Ideas without borders.', logo: new URL('assets/logo.svg', site).href, sameAs: profiles.map(profile => profile.url) },
       { '@type': 'WebSite', '@id': `${site.href}#website`, url: site.href, name: 'NOVALITERA', inLanguage: Object.keys(languages), publisher: { '@id': `${site.href}#publisher` } },
       schema,
+      ...(breadcrumb ? [breadcrumb] : []),
     ],
   };
 
