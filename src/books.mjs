@@ -1,5 +1,6 @@
 import { access, readFile } from 'node:fs/promises';
 import { readCatalog } from './catalog.mjs';
+import { languages } from './locales.mjs';
 import { bookPath, escape, json, validDate } from './markup.mjs';
 import { icon } from './icons.mjs';
 
@@ -54,7 +55,8 @@ export function cover(book, base, prominent = false) {
 export const isFree = book => Boolean(book.details?.free);
 
 export function card(book, lang, t, base, filterable = false) {
-  const href = base + bookPath(lang, book.id);
+  const path = book.language && book.language !== lang ? primaryBookPath(book, Object.keys(languages)) : bookPath(lang, book.id);
+  const href = base + path;
   const filterData = { language: book.language, genres: book.genres, authors: book.authors };
   return `<article class="book-card"${filterable ? ` data-book="${escape(json(filterData))}"${book.language === lang ? '' : ' hidden'}` : ''}>
     <a class="cover-link" href="${href}" tabindex="-1" aria-hidden="true">${cover(book, base)}</a>

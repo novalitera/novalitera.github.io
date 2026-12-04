@@ -196,3 +196,15 @@ test('Journal SEO fields preserve the editorial H1 and canonical address', async
     `property="og:description" content="${description}"`, `property="og:url" content="${site}${path}"`,
     `rel="canonical" href="${site}${path}"`]) assert.ok(html.includes(part), part);
 });
+
+test('foreign-language catalog cards link to primary routes and keep aliases readable', async () => {
+  const html = await readPage(localPath('en', 'catalog/'));
+  const cs = books.find(book => book.id === 't9smEgAAQBAJ');
+  const card = [...html.matchAll(/<article class="book-card"[\s\S]*?<\/article>/g)]
+    .map(([part]) => part).find(part => part.includes(cs.title));
+  assert.ok(card);
+  const targets = [...card.matchAll(/href="([^"]+)"/g)].map(([, href]) => new URL(href, site + 'catalog/').href);
+  assert.deepEqual(targets, Array(3).fill(site + bookPath('cs', cs.id)));
+  const alias = await readPage(bookPath('en', cs.id));
+  assert.ok(alias.includes(`rel="canonical" href="${site}${bookPath('cs', cs.id)}"`));
+});
