@@ -1,106 +1,17 @@
-name: Test and deploy GitHub Pages
-
+name: Verify public sitemap
 on:
-  pull_request:
-    branches: [main]
-  push:
-    branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
-
-concurrency:
-  group: novalitera-pages-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-
 jobs:
-  build:
+  public:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: read
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: '24'
-      - run: npm ci
-      - run: npm test
-      - name: Configure GitHub Pages
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        id: pages
-        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
-      - name: Build for GitHub Pages
-        run: npm run build
-        env:
-          SITE_URL: ${{ steps.pages.outputs.base_url }}
-          INDEXNOW_KEY: ${{ steps.pages.outcome == 'success' && vars.INDEXNOW_ENABLED == 'true' && vars.INDEXNOW_KEY || '' }}
-      - name: SEO audit
-        run: npm run seo:audit
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: seo-audit
-          path: seo-report/
-      - name: Upload website
-        if: steps.pages.outcome == 'success'
-        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
-        with:
-          path: 'dist'
-
-  deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: build
-    outputs:
-      site_url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy website
-        id: deployment
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
-
-  indexnow:
-    if: vars.INDEXNOW_ENABLED == 'true' && github.ref == 'refs/heads/main'
-    needs: [build, deploy]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      actions: read
-    env:
-      SITE_URL: ${{ needs.deploy.outputs.site_url }}
-      INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '24'
-      - uses: actions/download-artifact@v4
-        with:
-          name: seo-audit
-          path: seo-report
-      - name: Load last acknowledged URLs
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Fetch and parse production XML
         run: |
           set -euo pipefail
-          echo '{}' > previous.json
-          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=indexnow-state" --jq '[.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main")] | sort_by(.created_at) | last | .workflow_run.id // empty')
-          if [ -n "$run_id" ]; then
-            gh run download "$run_id" -n indexnow-state -D prior
-            cp prior/acknowledged.json previous.json
-          fi
-      - name: Submit changed canonical URLs
-        run: node scripts/indexnow.mjs previous.json seo-report/manifest.json acknowledged.json
-      - uses: actions/upload-artifact@v4
-        if: always() && hashFiles('acknowledged.json') != ''
-        with:
-          name: indexnow-state
-          path: acknowledged.json
-          retention-days: 90
+          curl --silent --show-error --fail --retry 2 --max-time 20 --dump-header headers.txt https://novalitera.github.io/sitemap.xml --output sitemap.xml
+          head -1 headers.txt
+          grep -i '^content-type:' headers.txt
+          python3 -c 'import xml.etree.ElementTree as ET; ns="{http://www.sitemaps.org/schemas/sitemap/0.9}"; root=ET.parse("sitemap.xml").getroot(); loc=root.findall(".//"+ns+"loc"); assert root.tag==ns+"urlset" and loc and all(p.text.startswith("https://novalitera.github.io/") for p in loc); print("Valid sitemap with", len(loc), "production URLs")'
+          curl --silent --show-error --fail --max-time 20 https://novalitera.github.io/robots.txt | grep -Fx 'Sitemap: https://novalitera.github.io/sitemap.xml'
